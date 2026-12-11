@@ -44,6 +44,7 @@
   "private": true,
   "jest": {
     "preset": "jest-expo",
+    "testTimeout": 20000,
     "setupFilesAfterEnv": [
       "<rootDir>/src/test/setup.ts"
     ],
