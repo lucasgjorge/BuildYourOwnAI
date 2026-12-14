@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Protótipo — Organização · Conversa</title>
+</head>
+<body>
+  <header>
+    <h1>Organização: Nexora</h1>
+    <p>Usuário logado: Maria da Silva (<a href="index.html">Sair</a>)</p>
+    <nav aria-label="Abas da organização">
+      <strong>Conversa</strong> |
+      <a href="estudar.html">Estudar</a> |
+      <a href="base.html">Base</a> |
+      <a href="lacunas.html">Lacunas (2)</a>
+    </nav>
+    <hr>
+  </header>
+
+  <main>
+    <section aria-label="Thread da conversa">
+      <h2>Conversa</h2>
+      <article>
+        <p><strong>Você:</strong> Quantos dias de férias posso fracionar por ano?</p>
+        <p><strong>Respondido por RH</strong> (<em>escolha automática</em>)</p>
+        <p>As férias podem ser divididas em até três períodos, sendo que um deles não pode ser inferior a 14 dias corridos.</p>
+        <p>
+          Fontes:
+          <code>politica-ferias.pdf</code> —
+          <a href="#previa">trecho 4</a>
+          <a href="#previa">trecho 5</a>
+        </p>
+        <p>
+          <button type="button">Perguntar a Tech Team</button>
+        </p>
+      </article>
+
+      <form action="#enviar" method="post">
+        <p>
+          <label for="target-ai">Para:</label>
+          <select id="target-ai">
+            <option value="auto" selected>Escolha automática</option>
+            <option value="rh">RH</option>
+            <option value="tech">Tech Team</option>
+          </select>
+        </p>
+        <p>
+          <label for="message">Mensagem:</label><br>
+          <textarea id="message" rows="3" cols="60" placeholder="Pergunte sobre os documentos da organização..."></textarea>
+        </p>
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+
+    <hr>
+
+    <aside id="previa" aria-label="Prévia do trecho">
+      <h3>Prévia do trecho — politica-ferias.pdf (Trecho 4 de 12)</h3>
+      <p><em>Trecho 3:</em> Colaboradores contratados em regime CLT têm direito a 30 dias de descanso após 12 meses.</p>
+      <p><strong>[Selecionado] Trecho 4:</strong> As férias podem ser divididas em até três períodos, desde que um deles tenha ao menos 14 dias corridos.</p>
+      <p><em>Trecho 5:</em> A solicitação deve ser registrada com 30 dias de antecedência.</p>
+      <button type="button">Fechar prévia</button>
+    </aside>
+  </main>
+</body>
+</html>

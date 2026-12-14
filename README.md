@@ -7,11 +7,19 @@ cita os trechos dos documentos de onde veio (RAG), e clicar num trecho abre a pr
 uma vez e a resposta passa a ser conhecimento da organização. Na aba **Estudar**, o produto gera perguntas de
 múltipla escolha dos documentos escolhidos e, quando a resposta está errada, mostra a certa com o trecho de origem ao lado.
 
-- Produto e roadmap: [docs/PRD.md](docs/PRD.md)
-- Specs com critérios de aceite, um por feature: [.specs/features/](.specs/features/). Os mais recentes:
-  - [.specs/features/org-chat/plan.md](.specs/features/org-chat/plan.md): chat da organização e página inicial
-  - [.specs/features/source-preview/plan.md](.specs/features/source-preview/plan.md): prévia do trecho e escolha automática
-- Decisões de arquitetura: [.specs/STATE.md](.specs/STATE.md)
+- Produto e roadmap: [docs/PRD.md](docs/PRD.md) · [Visão 6 pilares](docs/produto/PRD.md)
+- Bootcamp (POD, artefatos e governança):
+  - **POD e Papéis:** *Product Owner:* `[A preencher]` · *Tech Lead:* `[A preencher]` · *Quality & Ops:* `[A preencher]`
+  - **URL pública do MVP:** `[A preencher após deploy]`
+  - Produto: [docs/produto/](docs/produto/lean-canvas.md) (`lean-canvas.md`, `ai-canvas.md`, `hipotese.md`, `discovery.md`, `PRD.md`)
+  - Especificações e critérios de aceite: [docs/specs/](docs/specs/README.md) (e histórico detalhado em [.specs/features/](.specs/features/))
+  - Decisões de arquitetura (ADRs): [docs/adr/](docs/adr/README.md) (migradas de [.specs/STATE.md](.specs/STATE.md))
+  - Diário agêntico: [docs/diario/](docs/diario/README.md)
+  - Material do pitch: [docs/pitch/](docs/pitch/pitch.md) (`pitch.md` e `roteiro-demo.md`)
+  - Arquitetura como código (LikeC4 C1/C2): [architecture/](architecture/README.md)
+  - Protótipo HTML: [prototype/](prototype/README.md)
+  - Evals de IA: [evals/](evals/README.md) (`node evals/run_evals.mjs`)
+  - CI: [.github/workflows/ci.yml](.github/workflows/ci.yml)
 - Padrões de código (e o agente que os revisa): [AGENTS.md](AGENTS.md), [.claude/agents/architecture-guardian.md](.claude/agents/architecture-guardian.md)
 
 ## Stack
@@ -101,7 +109,8 @@ na mesma origem.
 Estão prontas as telas de entrada, organizações e conversa (sem abrir o trecho citado e sem Lacunas). O que falta e como implementar cada tela:
 [.specs/features/mobile-app/plan.md](.specs/features/mobile-app/plan.md), seção "Execução".
 
-**Você precisa de**
+#### Você precisa de
+
 - Node.js 22.13 ou mais novo.
 - O app **Expo Go** atualizado no telefone, com suporte ao SDK 58 (no iPhone, versão 58 ou mais nova, que exige iOS 16.4+).
 - Uma conta Expo (gratuita, em [expo.dev](https://expo.dev)): o Expo Go no iPhone só abre o projeto com a mesma conta no app e no computador.
@@ -127,7 +136,7 @@ Crie o `.env` a partir do exemplo e troque o IP em `EXPO_PUBLIC_API_URL`. Não u
 Copy-Item src/mobile/.env.example src/mobile/.env
 ```
 
-**c. Instalar e iniciar o Expo**
+#### c. Instalar e iniciar o Expo
 
 ```powershell
 npm --prefix src/mobile install
@@ -144,8 +153,6 @@ npm start
 ```
 
 **d. Abrir no telefone.** Leia o QR code do terminal com a câmera (iPhone) ou pelo Expo Go (Android), e entre com a sua conta da web (a de desenvolvimento do passo 3 não tem organizações). O token vale uma hora e ainda não é renovado: se as telas começarem a dar erro, toque em "Sair" e entre de novo. Mudanças no código recarregam sozinhas; mudança no `.env` exige reiniciar o Expo.
-
-### Build de produção (um processo só)
 
 ### Build de produção (um processo só)
 
@@ -196,9 +203,25 @@ npm --prefix src/mobile run typecheck
 npm --prefix src/mobile run bundle   # gera o bundle Android e iOS, para pegar erro que o teste não pega
 ```
 
+### Evals de IA
+
+```bash
+node evals/run_evals.mjs
+```
+
 ## Estrutura
 
-```
+```text
+docs/
+  produto/                       Lean Canvas, AI Canvas, hipótese, discovery e PRD (6 pilares)
+  specs/                         critérios de aceite e matriz de rastreabilidade
+  adr/                           decisões de arquitetura numeradas (ADR-001 a ADR-018)
+  diario/                        diário agêntico por checkpoint
+  pitch/                         pitch.md (Marp) e roteiro da demo
+architecture/                    modelo LikeC4 (C1 e C2)
+prototype/                       telas HTML puras navegáveis do fluxo principal
+evals/                           15 casos de avaliação da IA e runner do CI
+.github/workflows/ci.yml         pipeline CI (API, Web, Mobile e Evals)
 src/BuildYourOwnAI.Api/
   Features/<Area>/<UseCase>.cs   um caso de uso por arquivo (endpoint + DTOs + handler)
   Common/                        pipeline de pergunta, ingestão, lacunas, chunker, erros compartilhados

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Protótipo — Organização · Base</title>
+</head>
+<body>
+  <header>
+    <h1>Organização: Nexora</h1>
+    <p>Usuário logado: Maria da Silva (<a href="index.html">Sair</a>)</p>
+    <nav aria-label="Abas da organização">
+      <a href="conversa.html">Conversa</a> |
+      <a href="estudar.html">Estudar</a> |
+      <strong>Base</strong> |
+      <a href="lacunas.html">Lacunas (2)</a>
+    </nav>
+    <hr>
+  </header>
+
+  <main>
+    <section>
+      <h2>Documentos da organização</h2>
+      <form action="#upload" method="post" enctype="multipart/form-data">
+        <label for="doc-file">Enviar arquivo (.pdf, .txt, .md até 10 MB):</label>
+        <input id="doc-file" type="file" accept=".pdf,.txt,.md">
+        <button type="submit">Enviar documento</button>
+      </form>
+      <ul>
+        <li><code>politica-ferias.pdf</code> (12 trechos) — <button type="button">Apagar</button></li>
+        <li><code>manual-onboarding.md</code> (8 trechos) — <button type="button">Apagar</button></li>
+      </ul>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>IAs da organização</h2>
+      <form action="#assistant" method="post">
+        <p>
+          <label for="ai-name">Nome da IA:</label><br>
+          <input id="ai-name" type="text" maxlength="100" placeholder="Ex.: RH" required>
+        </p>
+        <p>
+          <label for="ai-instructions">Instruções:</label><br>
+          <textarea id="ai-instructions" rows="3" cols="50" placeholder="Como a IA deve responder"></textarea>
+        </p>
+        <p>
+          <label for="ai-routing">Quando usar esta IA (opcional):</label><br>
+          <textarea id="ai-routing" rows="2" cols="50" maxlength="500" placeholder="Dúvidas sobre férias, benefícios e políticas de pessoas"></textarea>
+        </p>
+        <button type="submit">Criar IA</button>
+      </form>
+
+      <ul>
+        <li><strong>RH</strong> — Quando usar: Férias, benefícios e políticas de pessoas.</li>
+        <li><strong>Tech Team</strong> — Quando usar: Arquitetura, deploy e runbooks técnicos.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

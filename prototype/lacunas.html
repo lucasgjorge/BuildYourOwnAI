@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Protótipo — Lacunas</title>
+</head>
+<body>
+  <header>
+    <h1>Lacunas de Conhecimento</h1>
+    <p>Perguntas que nenhuma IA soube responder. Responda uma vez para virar documento da organização.</p>
+    <nav aria-label="Navegação do protótipo">
+      <a href="conversa.html">Voltar para Conversa</a> |
+      <a href="base.html">Base</a> |
+      <a href="estudar.html">Estudar</a>
+    </nav>
+    <hr>
+  </header>
+
+  <main>
+    <article>
+      <h2>Qual é a política de reembolso de certificação técnica?</h2>
+      <p>Organização: <strong>Nexora</strong> · IA: <em>Tech Team</em> · Perguntada <strong>4 vezes</strong></p>
+      <form action="#responder" method="post">
+        <p>
+          <label for="gap-answer">Sua resposta (será salva como documento):</label><br>
+          <textarea id="gap-answer" rows="3" cols="60" placeholder="Digite a resposta oficial da organização..."></textarea>
+        </p>
+        <button type="submit">Responder e salvar na Base</button>
+        <button type="button">Dispensar</button>
+      </form>
+    </article>
+
+    <hr>
+
+    <article>
+      <h2>Como solicitar acesso à VPN de produção?</h2>
+      <p>Organização: <em>Sem organização</em> · Perguntada <strong>2 vezes</strong></p>
+      <p>
+        <label for="gap-org">Escolha a organização para salvar a resposta:</label>
+        <select id="gap-org">
+          <option value="">Selecione...</option>
+          <option value="nexora">Nexora</option>
+        </select>
+      </p>
+      <button type="button">Responder</button>
+      <button type="button">Dispensar</button>
+    </article>
+  </main>
+</body>
+</html>

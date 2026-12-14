@@ -1,0 +1,106 @@
+specification {
+  element actor {
+    style {
+      shape person
+    }
+  }
+  element system
+  element container
+  element database {
+    style {
+      shape storage
+    }
+  }
+  element externalSystem {
+    style {
+      color muted
+    }
+  }
+}
+
+model {
+  usuario = actor 'Usuário' {
+    description 'Dono de organizações: sobe documentos, cria IAs, pergunta no chat, fecha lacunas e estuda.'
+  }
+
+  admin = actor 'Administrador' {
+    description 'Consulta métricas agregadas de chamadas, tokens e custos em /admin/usage.'
+  }
+
+  openai = externalSystem 'OpenAI API' {
+    description 'Provedor padrão de embeddings (text-embedding-3-small) e chat/estudo (gpt-4.1-mini).'
+  }
+
+  openrouter = externalSystem 'OpenRouter API' {
+    description 'Executa a primitiva choice (modelo jev-latest via POST systemone) para escolha automática.'
+  }
+
+  expoServices = externalSystem 'Expo Go / Expo CLI' {
+    description 'Distribuição e execução do bundle React Native em desenvolvimento.'
+  }
+
+  byoai = system 'BuildYourOwnAI' {
+    description 'Plataforma SaaS onde cada organização constrói suas próprias IAs com RAG, escolha automática, lacunas e modo estudo.'
+
+    web = container 'Web SPA' {
+      technology 'React 19, TypeScript, Vite, TanStack Query, Tailwind CSS v4'
+      description 'Interface web (src/web) compilada para wwwroot e servida pela API na mesma origem com cookie HttpOnly.'
+    }
+
+    mobile = container 'Mobile App' {
+      technology 'React Native, Expo SDK 58, Expo Router, TanStack Query'
+      description 'Aplicativo móvel (src/mobile) autenticado com Bearer Token no expo-secure-store.'
+    }
+
+    api = container 'Backend API' {
+      technology '.NET 10, Minimal APIs (Vertical Slice), ASP.NET Core Identity, EF Core, Microsoft.Extensions.AI, PdfPig'
+      description 'API REST (src/BuildYourOwnAI.Api): Auth, Organizations, Documents, Assistants, Ask, Routing, Gaps, Study, Usage e Admin.'
+    }
+
+    db = database 'PostgreSQL + pgvector' {
+      technology 'PostgreSQL 17, pgvector (HNSW cosine, vector(1536))'
+      description 'Datastore único relacional e vetorial (docker-compose.yml).'
+    }
+
+    // Comunicação interna entre containers (C2)
+    web -> api 'Chama rotas /api/* na mesma origem (cookie HttpOnly, Problem Details)'
+    mobile -> api 'Chama rotas /api/* via HTTP/HTTPS (Authorization: Bearer)'
+    api -> web 'Serve arquivos estáticos do SPA (wwwroot) e fallback index.html'
+    api -> db 'Lê e grava entidades, chunks, embeddings e uso (EF Core + Npgsql)'
+  }
+
+  // Relações de contexto (C1) e integrações externas (C2)
+  usuario -> byoai 'Cria organizações, sobe documentos, cria IAs, conversa e estuda'
+  admin -> byoai 'Monitora chamadas, tokens e custos por usuário e modo'
+
+  usuario -> byoai.web 'Usa no navegador'
+  usuario -> byoai.mobile 'Usa no smartphone'
+  admin -> byoai.web 'Acessa /admin/usage'
+
+  byoai.mobile -> expoServices 'Carrega bundle em desenvolvimento (Expo Go)'
+  byoai -> openai 'Gera embeddings e respostas RAG/Study'
+  byoai -> openrouter 'Roteia perguntas com primitiva choice'
+  byoai.api -> openai 'IChatClient / IEmbeddingGenerator (Microsoft.Extensions.AI)'
+  byoai.api -> openrouter 'IRoutingChoice (POST systemone com nome, organização e Quando usar)'
+}
+
+views {
+  view c1_contexto {
+    title 'C1 · Contexto — BuildYourOwnAI'
+    include usuario
+    include admin
+    include byoai
+    include openai
+    include openrouter
+  }
+
+  view c2_containers of byoai {
+    title 'C2 · Containers — BuildYourOwnAI'
+    include *
+    include usuario
+    include admin
+    include openai
+    include openrouter
+    include expoServices
+  }
+}
