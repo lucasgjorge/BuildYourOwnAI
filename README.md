@@ -19,7 +19,7 @@ múltipla escolha dos documentos escolhidos e, quando a resposta está errada, m
   - Arquitetura como código (LikeC4 C1/C2): [architecture/](architecture/README.md)
   - Protótipo HTML: [prototype/](prototype/README.md)
   - Evals de IA: [evals/](evals/README.md) (`node evals/run_evals.mjs`)
-  - CI: [.github/workflows/ci.yml](.github/workflows/ci.yml)
+  - CI: [.github/workflows/tests.yml](.github/workflows/tests.yml)
 - Padrões de código (e o agente que os revisa): [AGENTS.md](AGENTS.md), [.claude/agents/architecture-guardian.md](.claude/agents/architecture-guardian.md)
 
 ## Stack
@@ -221,7 +221,7 @@ docs/
 architecture/                    modelo LikeC4 (C1 e C2)
 prototype/                       telas HTML puras navegáveis do fluxo principal
 evals/                           15 casos de avaliação da IA e runner do CI
-.github/workflows/ci.yml         pipeline CI (API, Web, Mobile e Evals)
+.github/workflows/tests.yml      pipeline CI (API, Web, Mobile e Evals)
 src/BuildYourOwnAI.Api/
   Features/<Area>/<UseCase>.cs   um caso de uso por arquivo (endpoint + DTOs + handler)
   Common/                        pipeline de pergunta, ingestão, lacunas, chunker, erros compartilhados

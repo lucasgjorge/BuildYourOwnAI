@@ -11,7 +11,7 @@
    - Criada a pasta `docs/specs/` consolidando os critérios de aceite de todas as features (`.specs/features/*/checks.md`) com matriz de rastreabilidade para BDD e testes automatizados.
 3. **Documentação de Produto:** criada `docs/produto/` com `lean-canvas.md`, `ai-canvas.md`, `hipotese.md`, `discovery.md` (com MoSCoW) e `PRD.md` (visão dos 6 pilares).
 4. **Arquitetura, Protótipo, Evals e Pitch:** criadas as pastas `architecture/` (modelo LikeC4 C1 e C2 condizente com `src/` e `docker-compose.yml`), `prototype/` (telas HTML puras navegáveis do fluxo principal), `evals/` (15 casos comuns, difíceis e adversariais + runner `run_evals.mjs`) e `docs/pitch/` (`pitch.md` em Marp e `roteiro-demo.md`).
-5. **CI:** criado `.github/workflows/ci.yml` executando testes da API (Postgres/Testcontainers), Web, Mobile e o script de `/evals/`.
+5. **CI:** criado `.github/workflows/tests.yml` executando testes da API (Postgres/Testcontainers), Web, Mobile e o script de `/evals/`.
 
 ## 2. Onde o agente errou / pontos de atenção encontrados na inspeção
 
