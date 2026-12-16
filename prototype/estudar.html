@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Protótipo — Organização · Estudar</title>
+</head>
+<body>
+  <header>
+    <h1>Organização: Nexora</h1>
+    <nav aria-label="Abas da organização">
+      <a href="conversa.html">Conversa</a> |
+      <strong>Estudar</strong> |
+      <a href="base.html">Base</a> |
+      <a href="lacunas.html">Lacunas (2)</a>
+    </nav>
+    <hr>
+  </header>
+
+  <main>
+    <section>
+      <h2>Configurar simulado</h2>
+      <form action="#questao" method="get">
+        <fieldset>
+          <legend>Documentos</legend>
+          <label><input type="checkbox" checked> politica-ferias.pdf</label><br>
+          <label><input type="checkbox" checked> manual-onboarding.md</label>
+        </fieldset>
+        <p>
+          Quantidade de perguntas:
+          <label><input type="radio" name="qtd" value="5"> 5</label>
+          <label><input type="radio" name="qtd" value="10" checked> 10</label>
+          <label><input type="radio" name="qtd" value="20"> 20</label>
+        </p>
+        <button type="submit">Começar</button>
+      </form>
+    </section>
+
+    <hr>
+
+    <section id="questao">
+      <h2>Pergunta 1 de 5</h2>
+      <p>Com quantos dias de antecedência o colaborador deve registrar o pedido de férias?</p>
+      <form action="#correcao" method="get">
+        <label><input type="radio" name="opt" value="0"> 10 dias</label><br>
+        <label><input type="radio" name="opt" value="1"> 15 dias</label><br>
+        <label><input type="radio" name="opt" value="2"> 30 dias</label><br>
+        <label><input type="radio" name="opt" value="3"> 45 dias</label><br><br>
+        <button type="submit">Responder</button>
+      </form>
+    </section>
+
+    <hr>
+
+    <section id="correcao">
+      <h3>Correção</h3>
+      <p><strong>A resposta certa é: 30 dias</strong></p>
+      <p>Explicação: O documento de férias determina solicitação mínima com 30 dias de antecedência.</p>
+      <aside aria-label="Prévia do trecho de origem">
+        <p><strong>Prévia do trecho (politica-ferias.pdf · Trecho 5):</strong> A solicitação deve ser registrada com 30 dias de antecedência.</p>
+      </aside>
+      <p><button type="button">Próxima pergunta</button></p>
+    </section>
+  </main>
+</body>
+</html>

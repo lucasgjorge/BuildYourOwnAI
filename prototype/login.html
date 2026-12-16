@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Protótipo — Entrar e Cadastrar</title>
+</head>
+<body>
+  <header>
+    <h1>BuildYourOwnAI</h1>
+    <nav aria-label="Navegação do protótipo">
+      <a href="index.html">Início</a> |
+      <a href="conversa.html">Ir para Organização</a>
+    </nav>
+    <hr>
+  </header>
+
+  <main>
+    <section>
+      <h2>Entrar</h2>
+      <form action="conversa.html" method="get">
+        <p>
+          <label for="login-email">E-mail:</label><br>
+          <input id="login-email" type="email" name="email" placeholder="voce@empresa.com" required>
+        </p>
+        <p>
+          <label for="login-password">Senha:</label><br>
+          <input id="login-password" type="password" name="password" required>
+        </p>
+        <button type="submit">Entrar</button>
+      </form>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>Criar conta</h2>
+      <form action="base.html" method="get">
+        <p>
+          <label for="reg-name">Nome completo:</label><br>
+          <input id="reg-name" type="text" name="fullName" maxlength="100" required>
+        </p>
+        <p>
+          <label for="reg-email">E-mail:</label><br>
+          <input id="reg-email" type="email" name="email" required>
+        </p>
+        <p>
+          <label for="reg-password">Senha:</label><br>
+          <input id="reg-password" type="password" name="password" required>
+        </p>
+        <button type="submit">Criar conta</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

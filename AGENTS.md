@@ -11,7 +11,7 @@ budget: 150k
 
 ## Layout
 
-```
+```text
 src/BuildYourOwnAI.Api/          Minimal APIs, EF Core, Identity, IA
   Features/<Area>/<UseCase>.cs   um caso de uso por arquivo (endpoint + request/response + handler)
   Common/                        o que 2+ slices usam: AskPipeline, DocumentIngestion, GapRecorder
@@ -54,3 +54,10 @@ e rode-o sobre o diff antes de declarar uma feature pronta. Resumo das regras qu
 - Testes não chamam a OpenAI. Use os fakes de IA; o banco é Postgres real via Testcontainers.
 - Nunca logue conteúdo de documento, pergunta, resposta, token ou chave.
 - Não faça `git push`, deploy ou alteração de dados de produção sem pedido explícito.
+
+## Governança do Bootcamp (AI-DLC)
+
+- **Decisões de Arquitetura:** consulte [`docs/adr/`](docs/adr/README.md) (ADRs migrados de `.specs/STATE.md`) antes de propor mudanças estruturais. Novas decisões técnicas exigem um novo arquivo `docs/adr/ADR-XXX-<slug>.md`.
+- **Design System ([ADR-018](docs/adr/ADR-018-design-system-tailwind-tokens.md)):** o agente usa exclusivamente os tokens de `src/web/src/index.css` e `src/mobile/src/shared/theme.ts`. Não inventar cores fora dos tokens nem adicionar bibliotecas de UI sem novo ADR.
+- **Arquitetura como Código:** manter [`architecture/model.c4`](architecture/model.c4) (C1 e C2 em LikeC4) sincronizado com qualquer novo serviço, container ou integração externa em `src/`.
+- **Specs, Evals e Diário:** manter critérios de aceite em [`docs/specs/`](docs/specs/README.md), casos de avaliação em [`evals/`](evals/README.md) (`node evals/run_evals.mjs`) e registrar erros/intervenções do agente em [`docs/diario/`](docs/diario/README.md).
