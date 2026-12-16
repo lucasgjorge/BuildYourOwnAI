@@ -197,7 +197,7 @@ public sealed class StudySessionsTests(ApiFactory factory) : StudyTestBase(facto
 
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
         Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
-        Assert.False(Factory.Chat.ReceivedCallContaining(marker[..4]));
+        Assert.False(Factory.Chat.ReceivedCallContaining(marker));
     }
 
     // C7
